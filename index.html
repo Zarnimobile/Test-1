@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>MZ Group Duwon Stainless Steel & Fiber Glass</title>
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --bg-main: #0b0f1a;
+            --bg-card: #141c2b;
+            --text-main: #e8edf2;
+            --text-muted: #9aa8b9;
+            --border-color: #2a3a4e;
+            --nav-bg: #0a111f;
+            --tab-bg: #141c2b;
+            --tab-active-bg: #1f4a6e;
+            --tab-active-text: #ffffff;
+            --accordion-hover: #1f2c3f;
+            --shadow-light: rgba(0,0,0,0.5);
+            --shadow-hover: rgba(0,0,0,0.7);
+        }
+
+        /* Light mode toggle (if user wants to switch) */
+        #dark-toggle:not(:checked) ~ .app-wrapper {
+            --bg-main: #e8edf2;
+            --bg-card: #f5f7fa;
+            --text-main: #1e293b;
+            --text-muted: #475569;
+            --border-color: #c8d0db;
+            --tab-bg: #f5f7fa;
+            --tab-active-bg: #2d6a8f;
+            --tab-active-text: #ffffff;
+            --accordion-hover: #dce3eb;
+            --shadow-light: rgba(0,0,0,0.06);
+            --shadow-hover: rgba(0,0,0,0.10);
+        }
+
+        /* ===== Reset & Base ===== */
+        * { box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+        }
+        .app-wrapper {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            min-height: 100vh;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            background: linear-gradient(145deg, #080e1a, #0f1f33);
+            color: white;
+            padding: 14px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .navbar .brand {
+            display: flex;
+            flex-direction: column;
+        }
+        .navbar h1 { margin: 0; font-size: 16px; font-weight: bold; line-height: 1.3; }
+        .navbar .subtitle { font-size: 11px; opacity: 0.7; font-weight: 400; }
+        .nav-right { display: flex; align-items: center; gap: 12px; }
+        .dark-mode-btn {
+            background: rgba(255,255,255,0.10);
+            padding: 5px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 17px;
+            user-select: none;
+            transition: 0.3s;
+        }
+        .dark-mode-btn:hover { background: rgba(255,255,255,0.20); }
+
+        /* ===== Container ===== */
+        .container { padding: 16px 20px; max-width: 800px; margin: 0 auto; }
+
+        /* ===== Tabs ===== */
+        .tabs-container {
+            display: flex;
+            background-color: var(--tab-bg);
+            border: 2px solid var(--border-color);
+            border-radius: 14px;
+            overflow: hidden;
+            margin-bottom: 22px;
+            box-shadow: 0 2px 12px var(--shadow-light);
+        }
+        .tab-item {
+            flex: 1;
+            text-align: center;
+            padding: 16px 10px;
+            color: var(--text-muted);
+            font-size: 16px;
+            font-weight: 700;
+            border-right: 2px solid var(--border-color);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1.4;
+            transition: all 0.3s;
+            letter-spacing: 0.3px;
+        }
+        .tab-item:last-child { border-right: none; }
+        .tab-item:hover { background: var(--accordion-hover); }
+
+        .tab-content { display: none; animation: fadeIn 0.4s; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #tab1:checked ~ .container #content1,
+        #tab2:checked ~ .container #content2 { display: block; }
+
+        #tab1:checked ~ .container .tabs-container [for="tab1"],
+        #tab2:checked ~ .container .tabs-container [for="tab2"] {
+            background-color: var(--tab-active-bg);
+            color: var(--tab-active-text);
+            box-shadow: inset 0 -3px 0 rgba(255,255,255,0.15);
+        }
+
+        /* ================================================================
+           SOCIAL BUTTONS
+           ================================================================ */
+        .btn-social {
+            color: #ffffff !important;
+            text-decoration: none;
+            padding: 16px 20px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 14px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.06);
+            letter-spacing: 0.5px;
+        }
+        .btn-social::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 14px;
+            box-shadow: inset 0 2px 4px rgba(255,255,255,0.08);
+            pointer-events: none;
+        }
+        .btn-social:active { transform: scale(0.97); }
+        .btn-social:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+            border-color: rgba(255,255,255,0.12);
+        }
+
+        .bg-fb { background: linear-gradient(135deg, #1877f2, #0d5bbd); }
+        .bg-viber { background: linear-gradient(135deg, #7360f2, #4a3db3); cursor: pointer; }
+        /* Telegram ကို ဖယ်ရှားပြီးပါပြီ */
+        .bg-tiktok { 
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460, #3b1f6e);
+            border-color: rgba(255,255,255,0.06);
+        }
+        .bg-tiktok:hover {
+            border-color: rgba(255,255,255,0.12);
+            box-shadow: 0 8px 28px rgba(59, 31, 110, 0.4);
+        }
+        .bg-youtube { background: linear-gradient(135deg, #ff0000, #aa0000); }
+        .bg-phone { background: linear-gradient(135deg, #1877f2, #0d5bbd); }
+
+        /* ===== Accordion ===== */
+        .accordion-wrapper {
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            background-color: var(--bg-card);
+            overflow: hidden;
+            box-shadow: 0 6px 24px var(--shadow-light);
+            padding: 22px 18px;
+        }
+
+        /* ================================================================
+           CONTACT ITEMS
+           ================================================================ */
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 12px 16px;
+            margin-bottom: 14px;
+            background-color: var(--bg-main);
+            border: 2px solid rgba(255,255,255,0.06);
+            border-radius: 14px;
+            flex-wrap: nowrap;
+            gap: 8px;
+            transition: all 0.3s ease;
+            min-height: 54px;
+            overflow: hidden;
+            position: relative;
+        }
+        .contact-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .contact-item > * {
+            position: relative;
+            z-index: 1;
+        }
+        .contact-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 14px var(--shadow-light);
+            border-color: rgba(255,255,255,0.10);
+        }
+        .contact-item .label {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-main);
+            min-width: 80px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            flex-shrink: 0;
+        }
+        .contact-item .number {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-main);
+            font-family: monospace;
+            letter-spacing: 0.3px;
+            flex-shrink: 0;
+            white-space: nowrap;
+            padding: 0 6px;
+            min-width: 100px;
+            user-select: all;
+        }
+        .contact-item .owner-name {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 400;
+            min-width: 60px;
+            text-align: right;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* ===== Copy Button ===== */
+        .copy-btn {
+            background: linear-gradient(135deg, #2563eb, #06b6d4) !important;
+            border: none;
+            border-radius: 8px;
+            padding: 5px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: #fff !important;
+            white-space: nowrap;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            position: relative;
+            z-index: 2;
+            border: 1px solid rgba(255,255,255,0.10);
+        }
+        .copy-btn:hover { transform: scale(1.04); box-shadow: 0 4px 14px rgba(37,99,235,0.25); }
+        .copy-btn.copied { background: #28a745 !important; }
+
+        /* ================================================================
+           PHONE ITEMS - Green Call Icon with White Icon
+           ================================================================ */
+        .phone-item {
+            border-left: 5px solid #22c55e;
+            border: 2px solid rgba(255,255,255,0.06);
+            background: linear-gradient(135deg, var(--bg-main), #0d1a2e);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            justify-content: center;
+            gap: 12px;
+            text-decoration: none !important;
+            border-radius: 14px !important;
+            position: relative;
+        }
+        .phone-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .phone-item > * {
+            position: relative;
+            z-index: 1;
+        }
+        .phone-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 18px rgba(34, 197, 94, 0.15);
+            border-color: rgba(255,255,255,0.10);
+        }
+        .phone-item:active { transform: scale(0.97); }
+        .phone-item .label {
+            color: #22c55e;
+            font-weight: 700;
+            font-size: 15px;
+            min-width: auto;
+        }
+        .phone-item .number {
+            font-size: 18px;
+            font-weight: 700;
+            color: #22c55e;
+            flex: none;
+            min-width: auto;
+            white-space: nowrap;
+            user-select: all;
+        }
+        /* Green circle background with white phone icon */
+        .phone-item .call-icon {
+            font-size: 22px;
+            color: #ffffff;
+            background: #22c55e;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 12px rgba(34, 197, 94, 0.30);
+        }
+        .phone-item:hover .call-icon {
+            background: #16a34a;
+            transform: scale(1.08);
+            box-shadow: 0 4px 20px rgba(34, 197, 94, 0.40);
+        }
+
+        /* Viber special */
+        .contact-item.viber-item {
+            border: 2px solid rgba(255,255,255,0.06);
+            background: linear-gradient(135deg, #4a3db3, #2a1f7a);
+            border-radius: 14px;
+            box-shadow: 0 4px 14px rgba(74, 61, 179, 0.25);
+        }
+        .contact-item.viber-item:hover {
+            border-color: rgba(255,255,255,0.12);
+            box-shadow: 0 6px 22px rgba(74, 61, 179, 0.35);
+        }
+
+        /* ===== Address Box ===== */
+        .address-box {
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            flex-wrap: wrap;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        .address-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .address-box > * {
+            position: relative;
+            z-index: 1;
+        }
+        .address-box:hover { transform: translateY(-2px); box-shadow: 0 4px 14px var(--shadow-light); }
+        .address-box .label { font-weight: 600; font-size: 15px; color: var(--text-main); min-width: 100px; }
+        .address-box .address-text { font-size: 15px; color: var(--text-muted); line-height: 1.6; flex: 1; }
+
+        /* ================================================================
+           MAP BOX - သင့်ဆိုင် မန္တလေးမြို့ (တိကျသော Coordinates)
+           ================================================================ */
+        .map-box {
+            margin-bottom: 16px;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 2px solid var(--border-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            display: block;
+            text-decoration: none;
+        }
+        .map-box::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .map-box > * {
+            position: relative;
+            z-index: 1;
+        }
+        .map-box:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 22px var(--shadow-light);
+            border-color: #22c55e;
+        }
+        .map-box:active { transform: scale(0.98); }
+        .map-box .map-placeholder {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #111c2e, #1a2a42);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #8aadcf;
+            font-size: 16px;
+            font-weight: 600;
+            gap: 6px;
+            transition: all 0.3s ease;
+        }
+        .map-box:hover .map-placeholder {
+            background: linear-gradient(135deg, #162238, #1f3350);
+        }
+        .map-box .map-placeholder .map-icon { font-size: 44px; }
+        .map-box .map-placeholder .map-text { 
+            font-size: 15px; 
+            font-weight: 600; 
+            color: #22c55e;
+        }
+        .map-box .map-placeholder .map-sub { 
+            font-size: 13px; 
+            color: #7a9bb8; 
+            font-weight: 400;
+        }
+        .map-box .map-placeholder .map-directions {
+            margin-top: 6px;
+            font-size: 13px;
+            color: #22c55e;
+            background: rgba(34, 197, 94, 0.12);
+            padding: 6px 18px;
+            border-radius: 20px;
+            border: 1px solid rgba(34, 197, 94, 0.20);
+            font-weight: 500;
+        }
+        .map-box:hover .map-placeholder .map-directions {
+            background: rgba(34, 197, 94, 0.20);
+            border-color: rgba(34, 197, 94, 0.35);
+        }
+
+        .floating-call { display: none; }
+        .container h2 {
+            font-size: 20px;
+            color: var(--text-main);
+            margin-top: 0;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .tab-item .tab-label {
+            display: inline-block;
+            line-height: 1.3;
+        }
+
+        /* ===== Responsive ===== */
+        @media (max-width: 640px) {
+            .navbar .datetime { font-size: 10px; padding: 4px 12px; gap: 4px; }
+            .navbar h1 { font-size: 14px; }
+            .navbar .subtitle { font-size: 10px; }
+            .tab-item { font-size: 14px; padding: 13px 8px; }
+            .contact-item { padding: 10px 12px; gap: 6px; flex-wrap: nowrap; overflow-x: auto; }
+            .contact-item .label { font-size: 13px; min-width: 65px; }
+            .contact-item .number { font-size: 13px; min-width: 80px; }
+            .contact-item .owner-name { font-size: 11px; min-width: 50px; }
+            .copy-btn { font-size: 10px; padding: 3px 10px; height: 28px; }
+            .phone-item .number { font-size: 16px; }
+            .phone-item .label { font-size: 13px; }
+            .phone-item .call-icon { width: 34px; height: 34px; font-size: 18px; }
+            .map-box .map-placeholder { height: 150px; font-size: 14px; }
+            .map-box .map-placeholder .map-icon { font-size: 34px; }
+            .map-box .map-placeholder .map-text { font-size: 13px; }
+            .map-box .map-placeholder .map-directions { font-size: 12px; padding: 4px 14px; }
+            .address-box { flex-direction: column; gap: 6px; padding: 14px 16px; }
+            .address-box .label { min-width: auto; }
+            .accordion-wrapper { padding: 16px 14px; }
+            .btn-social { padding: 14px 16px; font-size: 14px; }
+        }
+
+        @media (max-width: 480px) {
+            .navbar h1 { font-size: 13px; }
+            .container { padding: 12px 14px; }
+            .tab-item { font-size: 13px; padding: 11px 6px; }
+            .contact-item { padding: 8px 10px; gap: 4px; }
+            .contact-item .label { font-size: 11px; min-width: 55px; }
+            .contact-item .number { font-size: 11px; min-width: 65px; }
+            .contact-item .owner-name { font-size: 10px; min-width: 40px; }
+            .copy-btn { font-size: 9px; padding: 2px 8px; height: 24px; }
+            .phone-item .number { font-size: 14px; }
+            .phone-item .label { font-size: 12px; }
+            .phone-item .call-icon { width: 30px; height: 30px; font-size: 16px; }
+            .map-box .map-placeholder { height: 120px; font-size: 13px; }
+            .map-box .map-placeholder .map-icon { font-size: 28px; }
+            .map-box .map-placeholder .map-text { font-size: 12px; }
+            .map-box .map-placeholder .map-sub { font-size: 10px; }
+            .map-box .map-placeholder .map-directions { font-size: 10px; padding: 3px 10px; }
+            .address-box { padding: 12px 14px; }
+            .address-box .label { font-size: 13px; }
+            .address-box .address-text { font-size: 13px; }
+            .accordion-wrapper { padding: 12px 10px; }
+            .btn-social { padding: 12px 14px; font-size: 13px; border-radius: 12px; }
+            .container h2 { font-size: 17px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Dark mode is ON by default (checkbox checked) -->
+    <input type="checkbox" id="dark-toggle" checked hidden />
+    <div class="app-wrapper">
+        <!-- ===== NAVBAR ===== -->
+        <nav class="navbar">
+            <div class="brand">
+                <h1>MZ Group Duwon</h1>
+                <span class="subtitle">Stainless Steel &amp; Fiber Glass</span>
+            </div>
+            <div class="nav-right">
+                <label for="dark-toggle" class="dark-mode-btn" title="Toggle Dark Mode">☀️</label>
+            </div>
+        </nav>
+
+        <!-- ===== TABS ===== -->
+        <input type="radio" id="tab1" name="tabs" checked hidden />
+        <input type="radio" id="tab2" name="tabs" hidden />
+
+        <div class="container">
+            <div class="tabs-container">
+                <label for="tab1" class="tab-item">
+                    <span class="tab-label">📞 လုပ်ငန်းကိစ္စ စုံစမ်းရန်</span>
+                </label>
+                <label for="tab2" class="tab-item">
+                    <span class="tab-label">📍 ဆိုင်လိပ်စာ</span>
+                </label>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- TAB 1: လုပ်ငန်းကိစ္စ စုံစမ်းရန် -->
+            <!-- ========================================================= -->
+            <div id="content1" class="tab-content">
+                <h2>လုပ်ငန်းကိစ္စ စုံစမ်းရန်</h2>
+                <div class="accordion-wrapper" style="text-align:center;">
+                    
+                    <!-- Facebook -->
+                    <a href="https://www.facebook.com/share/18xRTSonrz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="btn-social bg-fb" data-protected="true">
+                        📘 Facebook Page မှ ဆက်သွယ်ရန်
+                    </a>
+                    
+                    <!-- Viber -->
+                    <div class="contact-item viber-item" data-protected="true">
+                        <span class="label" style="color:#ffffff; min-width:120px;">📱 Viber နံပါတ်</span>
+                        <span class="number" id="viber-number" style="color:#ffffff; font-size:15px; font-weight:500;" data-protected="true">09767005862</span>
+                        <button class="copy-btn" onclick="copyNumberOnly('viber-number', this)" style="background:rgba(255,255,255,0.15); color:#ffffff; border:1px solid rgba(255,255,255,0.10);">Copy</button>
+                    </div>
+
+                    <!-- Telegram ကို လုံးဝဖယ်ရှားပြီးပါပြီ -->
+
+                    <!-- TikTok -->
+                    <a href="https://www.tiktok.com/@minzaw4783?_r=1&_t=ZS-97NHtw52I2H" target="_blank" rel="noopener noreferrer" class="btn-social bg-tiktok" data-protected="true">
+                        🎵 MZ Group TikTok Account
+                    </a>
+                    
+                    <!-- YouTube -->
+                    <a href="https://youtube.com/@manawofficial83?si=lP2tQospfRJXqGjJ" target="_blank" rel="noopener noreferrer" class="btn-social bg-youtube" data-protected="true">
+                        ▶️ MZ Group YouTube Channel
+                    </a>
+                    
+                    <!-- ===== ဆက်သွယ်ရန် ဖုန်း ===== -->
+                    <a href="tel:09780242591" class="contact-item phone-item" style="border-radius:14px; padding:14px 18px; margin-bottom:12px; text-decoration:none; box-shadow:0 4px 14px rgba(34,197,94,0.08);" data-protected="true" data-phone="09780242591">
+                        <span class="call-icon">📞</span>
+                        <span class="label">ဆက်သွယ်ရန်</span>
+                        <span class="number" data-protected="true">09780242591</span>
+                    </a>
+                    
+                    <a href="tel:09767005862" class="contact-item phone-item" style="border-radius:14px; padding:14px 18px; margin-bottom:0; text-decoration:none; box-shadow:0 4px 14px rgba(34,197,94,0.08);" data-protected="true" data-phone="09767005862">
+                        <span class="call-icon">📞</span>
+                        <span class="label">ဆက်သွယ်ရန်</span>
+                        <span class="number" data-protected="true">09767005862</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- ========================================================= -->
+            <!-- TAB 2: ဆိုင်လိပ်စာ -->
+            <!-- ========================================================= -->
+            <div id="content2" class="tab-content">
+                <h2>ဆိုင်လိပ်စာ</h2>
+                <div class="accordion-wrapper">
+                    <!-- ===== Google Map ===== -->
+                    <a href="https://www.google.com/maps/dir/?api=1&destination=21.898524,96.088585&travelmode=driving" 
+                       target="_blank" 
+                       rel="noopener noreferrer" 
+                       class="map-box" 
+                       style="text-decoration:none; display:block;" 
+                       data-protected="true">
+                        <div class="map-placeholder">
+                            <span class="map-icon">📍</span>
+                            <span class="map-text">Google Map ဖြင့် လမ်းကြောင်းပြရန်</span>
+                            <span class="map-sub">သင့်နေရာမှ ဆိုင်သို့ သွားမည့်လမ်း</span>
+                            <span class="map-directions">🗺️ လမ်းကြောင်းပြမည်</span>
+                        </div>
+                    </a>
+
+                    <!-- ဆိုင်လိပ်စာ -->
+                    <div class="address-box" data-protected="true">
+                        <span class="label">📍 ဆိုင်လိပ်စာ</span>
+                        <span class="address-text" id="shop-address">ရန်/မန်း လမ်း တံခွန်တိုင်း အဝိုင်းပတ်အနီး အရှေ့ထိပ်</span>
+                    </div>
+
+                    <!-- ဆိုင်ဖွင့်ချိန် -->
+                    <div class="address-box" style="margin-bottom:0;" data-protected="true">
+                        <span class="label">🕐 ဆိုင်ဖွင့်ချိန်</span>
+                        <span class="address-text" id="shop-hours">နံနက် ၈ နာရီ မှ ညနေ ၆ နာရီအထိ</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ================================================================
+        // 🔒 SECURITY: ULTIMATE PROTECTION
+        // ================================================================
+
+        (function() {
+            'use strict';
+
+            const protectedElements = document.querySelectorAll('[data-protected]');
+            
+            protectedElements.forEach(el => {
+                const originalHTML = el.innerHTML;
+                Object.defineProperty(el, 'innerHTML', {
+                    get: function() { return originalHTML; },
+                    set: function() { 
+                        console.warn('⚠️ Protected content cannot be modified!');
+                        return originalHTML;
+                    }
+                });
+                
+                if (el.textContent) {
+                    const originalText = el.textContent;
+                    Object.defineProperty(el, 'textContent', {
+                        get: function() { return originalText; },
+                        set: function() { 
+                            console.warn('⚠️ Protected content cannot be modified!');
+                            return originalText;
+                        }
+                    });
+                }
+                
+                const attributes = el.attributes;
+                for (let attr of attributes) {
+                    const attrName = attr.name;
+                    const originalValue = attr.value;
+                    Object.defineProperty(el, attrName, {
+                        get: function() { return originalValue; },
+                        set: function() { 
+                            console.warn(`⚠️ Attribute "${attrName}" cannot be modified!`);
+                            return originalValue;
+                        }
+                    });
+                }
+            });
+
+            const numberElements = document.querySelectorAll('.number');
+            numberElements.forEach(el => {
+                const originalText = el.textContent;
+                Object.defineProperty(el, 'textContent', {
+                    get: function() { return originalText; },
+                    set: function(value) { 
+                        console.warn('⚠️ Phone number cannot be modified!');
+                        return originalText;
+                    }
+                });
+                Object.defineProperty(el, 'innerText', {
+                    get: function() { return originalText; },
+                    set: function() { 
+                        console.warn('⚠️ Phone number cannot be modified!');
+                        return originalText;
+                    }
+                });
+            });
+
+            const links = document.querySelectorAll('a[href]');
+            links.forEach(el => {
+                const originalHref = el.href;
+                Object.defineProperty(el, 'href', {
+                    get: function() { return originalHref; },
+                    set: function() { 
+                        console.warn('⚠️ Link cannot be modified!');
+                        return originalHref;
+                    }
+                });
+            });
+
+            Object.freeze(Object.prototype);
+            Object.freeze(Array.prototype);
+            Object.freeze(String.prototype);
+
+            console.log('🔒 MZ Group Website - Protected Mode ACTIVE');
+            
+            const originalWarn = console.warn;
+            
+            console.log = function() {
+                if (arguments[0] && typeof arguments[0] === 'string' && 
+                    (arguments[0].includes('097') || arguments[0].includes('tel:'))) {
+                    originalWarn('⚠️ Access to phone numbers is restricted!');
+                    return;
+                }
+                originalLog.apply(console, arguments);
+            };
+
+            document.addEventListener('contextmenu', function(e) {
+                const target = e.target;
+                if (target.closest('.number') || target.closest('[data-protected]')) {
+                    e.preventDefault();
+                    alert('🔒 ကျေးဇူးပြု၍ Copy ခလုတ်ကိုသုံးပါ။ (Please use the Copy button)');
+                    return false;
+                }
+            }, true);
+
+            document.addEventListener('dragstart', function(e) {
+                if (e.target.closest('.number') || e.target.closest('[data-protected]')) {
+                    e.preventDefault();
+                    return false;
+                }
+            }, true);
+
+            document.addEventListener('keydown', function(e) {
+                if (e.ctrlKey && e.key === 'c') {
+                    const target = e.target;
+                    if (target.closest('.number') || target.closest('[data-protected]')) {
+                        e.preventDefault();
+                        alert('🔒 ကျေးဇူးပြု၍ Copy ခလုတ်ကိုသုံးပါ။ (Please use the Copy button)');
+                        return false;
+                    }
+                }
+                if (e.ctrlKey && e.key === 'u') {
+                    e.preventDefault();
+                    alert('🔒 View Source is disabled for security.');
+                    return false;
+                }
+                if (e.ctrlKey && e.key === 's') {
+                    e.preventDefault();
+                    alert('🔒 Save is disabled for security.');
+                    return false;
+                }
+                if (e.key === 'F12') {
+                    e.preventDefault();
+                    alert('🔒 Developer Tools is disabled for security.');
+                    return false;
+                }
+            }, true);
+
+            const observer = new MutationObserver(function(mutations) {
+                mutations.forEach(function(mutation) {
+                    if (mutation.type === 'characterData' || mutation.type === 'childList') {
+                        const target = mutation.target;
+                        if (target.closest && target.closest('.number')) {
+                            const numberEl = target.closest('.number');
+                            if (numberEl && numberEl.textContent && !numberEl.textContent.match(/^09\d{8,10}$/)) {
+                                const original = numberEl.getAttribute('data-original-number');
+                                if (original) {
+                                    numberEl.textContent = original;
+                                }
+                            }
+                        }
+                    }
+                });
+            });
+            
+            document.querySelectorAll('.number').forEach(el => {
+                const text = el.textContent.trim();
+                if (text.match(/^09\d{8,10}$/)) {
+                    el.setAttribute('data-original-number', text);
+                }
+            });
+            
+            observer.observe(document.body, {
+                childList: true,
+                subtree: true,
+                characterData: true
+            });
+
+            if (window.top !== window.self) {
+                window.top.location = window.self.location;
+            }
+
+            const originalCreateElement = document.createElement;
+            document.createElement = function(tagName) {
+                const element = originalCreateElement.call(document, tagName);
+                if (tagName.toLowerCase() === 'script') {
+                    console.warn('⚠️ Script tag creation blocked!');
+                    return document.createElement('div');
+                }
+                return element;
+            };
+
+            window.copyNumberOnly = function(elementId, buttonEl) {
+                const textElement = document.getElementById(elementId);
+                if (!textElement) { 
+                    alert('Element not found!'); 
+                    return; 
+                }
+                
+                let textToCopy = textElement.textContent.trim();
+                
+                if (!textToCopy.match(/^09\d{8,10}$/)) {
+                    alert('Invalid phone number!');
+                    return;
+                }
+                
+                const cleanText = String(textToCopy).replace(/[<>]/g, '').trim();
+                if (!cleanText) return;
+                
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    navigator.clipboard.writeText(cleanText)
+                        .then(() => showCopiedFeedback(buttonEl))
+                        .catch(() => fallbackCopy(cleanText, buttonEl));
+                } else { 
+                    fallbackCopy(cleanText, buttonEl); 
+                }
+            };
+
+            function fallbackCopy(text, buttonEl) {
+                const cleanText = String(text).replace(/[<>]/g, '').trim();
+                if (!cleanText) return;
+                
+                const textarea = document.createElement('textarea');
+                textarea.value = cleanText;
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                textarea.style.pointerEvents = 'none';
+                textarea.style.left = '-9999px';
+                document.body.appendChild(textarea);
+                
+                try {
+                    textarea.select();
+                    document.execCommand('copy');
+                    showCopiedFeedback(buttonEl);
+                } catch (e) {
+                    alert('Copy မရပါ။ လက်ဖြင့် ကူးယူပါ။');
+                }
+                
+                document.body.removeChild(textarea);
+            }
+
+            function showCopiedFeedback(buttonEl) {
+                if (!buttonEl) return;
+                const originalText = buttonEl.textContent;
+                buttonEl.textContent = '✅ Copied!';
+                buttonEl.classList.add('copied');
+                setTimeout(() => { 
+                    buttonEl.textContent = originalText; 
+                    buttonEl.classList.remove('copied'); 
+                }, 2000);
+            }
+
+            console.log('✅ MZ Group - All security protections are ACTIVE!');
+        })();
+    </script>
+</body>
+</html>
